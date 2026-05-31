@@ -104,4 +104,313 @@
                 </div>
             </div>
 
-            <button onclick="backToTitle()" class="w-full bg-gray-800 hover:bg-gray-700 text-white font-bold py-4 px-8 rounded-2xl shadow-lg transition-all transform hover:scale-[1.02] active:scale-95
+            <button onclick="backToTitle()" class="w-full bg-gray-800 hover:bg-gray-700 text-white font-bold py-4 px-8 rounded-2xl shadow-lg transition-all transform hover:scale-[1.02] active:scale-95 flex items-center justify-center text-xl gap-2">
+                タイトルに戻る
+            </button>
+        </div>
+        
+    </div>
+
+    <script>
+        // ==========================================
+        // 問題データ
+        // ==========================================
+        
+        const socialDB = [
+            { q: "日本国憲法の三大原則は「基本的人権の尊重」「平和主義」と、あと一つは？", options: ["国民主権", "三権分立", "象徴天皇制", "地方自治"] },
+            { q: "1192年に源頼朝が開いた幕府は？", options: ["鎌倉幕府", "室町幕府", "江戸幕府", "平安幕府"] },
+            { q: "1543年、ポルトガル人によって鉄砲が伝来した島は？", options: ["種子島", "屋久島", "壱岐島", "対馬"] },
+            { q: "聖徳太子が定めた、家柄にとらわれず才能ある役人を取り立てる制度は？", options: ["冠位十二階", "十七条の憲法", "大化の改新", "公地公民"] },
+            { q: "日本の最南端にある島はどれ？", options: ["沖ノ鳥島", "南鳥島", "与那国島", "択捉島"] },
+            { q: "世界で一番面積が広い国は？", options: ["ロシア", "カナダ", "アメリカ", "中国"] },
+            { q: "消費者の権利を保護するために制定された法律は？", options: ["製造物責任法(PL法)", "独占禁止法", "労働基準法", "男女雇用機会均等法"] },
+            { q: "国会が内閣を信用しないことを決議できる権利は？", options: ["内閣不信任決議権", "弾劾裁判", "違憲立法審査権", "国政調査権"] },
+            { q: "日本で一番長い川は？", options: ["信濃川", "利根川", "石狩川", "天竜川"] },
+            { q: "1914年にサラエボ事件をきっかけに始まった戦争は？", options: ["第一次世界大戦", "第二次世界大戦", "日露戦争", "日清戦争"] },
+            { q: "四大公害病の一つで、熊本県の水俣湾周辺で発生した病気は？", options: ["水俣病", "イタイイタイ病", "四日市ぜんそく", "新潟水俣病"] },
+            { q: "県庁所在地が「県名と異なる」県はどれ？", options: ["兵庫県", "青森県", "秋田県", "山形県"] },
+            { q: "1867年、徳川慶喜が政権を朝廷に返した出来事を何という？", options: ["大政奉還", "王政復古", "廃藩置県", "版籍奉還"] },
+            { q: "赤道を0度としたとき、南北をそれぞれ90度に分けた線を何という？", options: ["緯線", "経線", "本初子午線", "日付変更線"] },
+            { q: "国際連合の本部がある都市は？", options: ["ニューヨーク", "ワシントンD.C.", "ジュネーブ", "ロンドン"] },
+            { q: "日本の気候区分で、冬に雪が多く降る地域は？", options: ["日本海側気候", "太平洋側気候", "瀬戸内海式気候", "中央高地式気候"] },
+            { q: "三権分立で、「行政権」を持つのはどこ？", options: ["内閣", "国会", "裁判所", "地方公共団体"] },
+            { q: "需要が供給を上回ったとき、商品の価格はどうなる？", options: ["上がる", "下がる", "変わらない", "ゼロになる"] },
+            { q: "平安時代に紫式部が書いた物語は？", options: ["源氏物語", "枕草子", "徒然草", "平家物語"] },
+            { q: "1989年に消費税が初めて導入されたときの税率は？", options: ["3％", "5％", "8％", "10％"] },
+            { q: "日本アルプスを構成する山脈ではないものは？", options: ["奥羽山脈", "飛騨山脈", "木曽山脈", "赤石山脈"] },
+            { q: "織田信長が鉄砲を大量に使って武田勝頼を破った戦いは？", options: ["長篠の戦い", "桶狭間の戦い", "関ヶ原の戦い", "川中島の戦い"] },
+            { q: "アメリカの初代大統領は誰？", options: ["ワシントン", "リンカーン", "ルーズベルト", "ケネディ"] },
+            { q: "衆議院の議員の任期は何年？", options: ["4年", "6年", "3年", "2年"] },
+            { q: "地図上で、同じ高さのところを結んだ線を何という？", options: ["等高線", "等深線", "等圧線", "等温線"] },
+            { q: "豊臣秀吉が全国の田畑の面積や質を調べた政策は？", options: ["太閤検地", "刀狩", "惣無事令", "兵農分離"] },
+            { q: "税金のうち、国に納めるものを何という？", options: ["国税", "地方税", "直接税", "間接税"] },
+            { q: "日本列島の太平洋側を流れる暖流（日本海流）の別名は？", options: ["黒潮", "親潮", "千島海流", "対馬海流"] },
+            { q: "1945年8月6日、原子爆弾が投下された都市は？", options: ["広島", "長崎", "東京", "沖縄"] },
+            { q: "国と国との間で結ばれる約束（条約）を承認する権限を持つのは？", options: ["国会", "内閣", "最高裁判所", "外務省"] }
+        ];
+
+        const scienceDB = [
+            { q: "被子植物の「胚珠」は、受粉してやがて何になる？", options: ["種子", "果実", "花粉", "子房"] },
+            { q: "光合成で二酸化炭素を取り入れ、酸素を出す葉の表面にある穴は？", options: ["気孔", "葉緑体", "道管", "師管"] },
+            { q: "地震の揺れを伝える波のうち、速く伝わる最初の小さな揺れの波は？", options: ["P波", "S波", "T波", "M波"] },
+            { q: "電圧の単位を表す記号は？", options: ["V (ボルト)", "A (アンペア)", "W (ワット)", "Ω (オーム)"] },
+            { q: "石灰水を通すと白く濁る気体は？", options: ["二酸化炭素", "酸素", "水素", "窒素"] },
+            { q: "水に非常に溶けやすく、特有の刺激臭がある気体は？", options: ["アンモニア", "二酸化炭素", "酸素", "水素"] },
+            { q: "赤血球に含まれ、酸素を運ぶ働きをする赤い色素は？", options: ["ヘモグロビン", "血しょう", "白血球", "血小板"] },
+            { q: "胃液に含まれ、タンパク質を分解する消化酵素は？", options: ["ペプシン", "アミラーゼ", "リパーゼ", "トリプシン"] },
+            { q: "マグマが地表付近で急に冷え固まってできた岩石の総称は？", options: ["火山岩", "深成岩", "堆積岩", "変成岩"] },
+            { q: "音の高さは何によって決まる？", options: ["振動数", "振幅", "波長", "音の大きさ"] },
+            { q: "質量保存の法則を発見した人物は？", options: ["ラボアジェ", "アボガドロ", "メンデレーエフ", "ドルトン"] },
+            { q: "物質が酸素と化合する化学変化を何という？", options: ["酸化", "還元", "分解", "中和"] },
+            { q: "空気中で最も多く含まれている気体は？", options: ["窒素", "酸素", "二酸化炭素", "アルゴン"] },
+            { q: "植物の細胞にはあるが、動物の細胞にはないつくりは？", options: ["細胞壁", "細胞膜", "核", "細胞質"] },
+            { q: "直列回路において、各抵抗に流れる電流の大きさはどうなる？", options: ["どこも等しい", "抵抗に比例する", "抵抗に反比例する", "電圧に比例する"] },
+            { q: "焦点を通った光が凸レンズを通過した後、どのように進む？", options: ["光軸に平行に進む", "そのまま直進する", "焦点を通る", "中心を通る"] },
+            { q: "1ニュートン(N)は、約何gの物体にはたらく重力の大きさ？", options: ["100g", "10g", "1000g", "1g"] },
+            { q: "シダ植物やコケ植物がなかまをふやすためにつくるものは？", options: ["胞子", "種子", "花粉", "胚珠"] },
+            { q: "マグニチュードとは何を表す数値？", options: ["地震の規模(エネルギー)", "揺れの強さ", "震源の深さ", "断層の長さ"] },
+            { q: "酸性の水溶液に共通して含まれているイオンは？", options: ["水素イオン", "水酸化物イオン", "ナトリウムイオン", "塩化物イオン"] },
+            { q: "星が北極星を中心に1日に1回転するように見える運動を何という？", options: ["日周運動", "年周運動", "自転", "公転"] },
+            { q: "血液が心臓から送り出される血管を何という？", options: ["動脈", "静脈", "毛細血管", "リンパ管"] },
+            { q: "水蒸気が冷やされて水滴に変わるときの温度を何という？", options: ["露点", "沸点", "融点", "氷点"] },
+            { q: "銅を加熱してできる酸化銅の色は？", options: ["黒色", "赤色", "白色", "緑色"] },
+            { q: "優性の法則などを発見し、「遺伝の父」と呼ばれる人物は？", options: ["メンデル", "ダーウィン", "パスツール", "フック"] },
+            { q: "流れる水が川底や両岸を削り取るはたらきを何という？", options: ["浸食作用", "運搬作用", "堆積作用", "風化作用"] },
+            { q: "だ液に含まれ、デンプンを麦芽糖などに分解する消化酵素は？", options: ["アミラーゼ", "ペプシン", "リパーゼ", "胆汁"] },
+            { q: "金属の性質として当てはまらないものは？", options: ["磁石にくっつく", "電気をよく通す", "熱をよく伝える", "たたくと広がる"] },
+            { q: "冬の日本付近でよく見られる気圧配置は？", options: ["西高東低", "南高北低", "東高西低", "北高南低"] },
+            { q: "細胞分裂の際、核の中に現れるひも状のものを何という？", options: ["染色体", "葉緑体", "ミトコンドリア", "液胞"] }
+        ];
+
+        // ==========================================
+        // ゲームのロジック
+        // ==========================================
+        
+        const TOTAL_QUESTIONS = 25;
+        const TIME_LIMIT = 300; // 5分
+
+        let selectedSubject = null;
+        let gameState = 'START';
+        let questionCount = 1;
+        let timeLeft = TIME_LIMIT;
+        let currentQuestions = [];
+        let currentQ = null;
+        let wrongOptions = [];
+        let timeTaken = 0;
+        let timerInterval = null;
+
+        // 科目選択の処理
+        function selectSubject(subject) {
+            selectedSubject = subject;
+            
+            // ボタンのスタイル変更
+            document.getElementById('btn-social').classList.remove('selected', 'border-blue-500', 'bg-blue-50');
+            document.getElementById('btn-science').classList.remove('selected', 'border-blue-500', 'bg-blue-50');
+            
+            const activeBtn = subject === 'social' ? 'btn-social' : 'btn-science';
+            document.getElementById(activeBtn).classList.add('selected', 'border-blue-500', 'bg-blue-50');
+
+            // スタートボタンの有効化
+            const startBtn = document.getElementById('btn-start');
+            startBtn.disabled = false;
+            startBtn.className = "w-full bg-gradient-to-r from-green-500 to-teal-600 hover:from-green-600 hover:to-teal-700 text-white font-bold py-4 px-8 rounded-2xl shadow-lg shadow-green-500/30 transition-all transform hover:scale-[1.02] active:scale-95 flex items-center justify-center text-xl gap-2 cursor-pointer";
+            startBtn.innerHTML = `
+                <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                ${subject === 'social' ? '社会' : '理科'}でスタート！
+            `;
+            startBtn.onclick = startGame;
+        }
+
+        // 配列をシャッフルする関数
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function showScreen(screenId) {
+            document.getElementById('screen-start').classList.add('hidden');
+            document.getElementById('screen-playing').classList.add('hidden');
+            document.getElementById('screen-result').classList.add('hidden');
+            document.getElementById(screenId).classList.remove('hidden');
+        }
+
+        function formatTime(seconds) {
+            const m = Math.floor(seconds / 60);
+            const s = seconds % 60;
+            return `${m}分${s.toString().padStart(2, '0')}秒`;
+        }
+
+        // 問題の準備とスタート
+        function startGame() {
+            const db = selectedSubject === 'social' ? socialDB : scienceDB;
+            const shuffledDB = shuffleArray(db);
+            currentQuestions = shuffledDB.slice(0, TOTAL_QUESTIONS);
+
+            questionCount = 1;
+            timeLeft = TIME_LIMIT;
+            timeTaken = 0;
+            wrongOptions = [];
+            
+            setQuestion();
+            showScreen('screen-playing');
+
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = setInterval(updateTimer, 1000);
+        }
+
+        function updateTimer() {
+            timeLeft--;
+            const m = Math.floor(timeLeft / 60);
+            const s = timeLeft % 60;
+            const timerText = document.getElementById('text-timer');
+            timerText.innerText = `${m}:${s.toString().padStart(2, '0')}`;
+            
+            if (timeLeft <= 60) {
+                timerText.classList.add('text-red-500', 'animate-pulse');
+                document.getElementById('icon-timer').classList.add('text-red-500');
+                document.getElementById('bar-time').classList.remove('bg-teal-300');
+                document.getElementById('bar-time').classList.add('bg-red-500');
+            } else {
+                timerText.classList.remove('text-red-500', 'animate-pulse');
+                document.getElementById('icon-timer').classList.remove('text-red-500');
+                document.getElementById('bar-time').classList.remove('bg-red-500');
+                document.getElementById('bar-time').classList.add('bg-teal-300');
+            }
+
+            document.getElementById('bar-time').style.width = `${(timeLeft / TIME_LIMIT) * 100}%`;
+
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                endGame(false);
+            }
+        }
+
+        function setQuestion() {
+            const qData = currentQuestions[questionCount - 1];
+            const ans = qData.options[0];
+            const displayOptions = shuffleArray(qData.options);
+
+            currentQ = { question: qData.q, options: displayOptions, answer: ans };
+            updatePlayingUI();
+        }
+
+        function updatePlayingUI() {
+            document.getElementById('text-qcount').innerText = questionCount;
+            document.getElementById('bar-progress').style.width = `${((questionCount - 1) / TOTAL_QUESTIONS) * 100}%`;
+            document.getElementById('text-question').innerText = currentQ.question;
+
+            const grid = document.getElementById('options-grid');
+            grid.innerHTML = ''; 
+
+            currentQ.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn py-4 px-3 sm:py-5 text-lg sm:text-xl font-bold rounded-2xl bg-white border-gray-300 border-b-[6px] text-gray-700 hover:bg-green-50 hover:border-green-400 hover:text-green-700 shadow-sm leading-tight break-all';
+                btn.innerText = opt;
+                
+                if (wrongOptions.includes(opt)) {
+                    setButtonWrong(btn);
+                }
+
+                btn.onclick = () => {
+                    if (wrongOptions.includes(opt)) return;
+
+                    if (opt === currentQ.answer) {
+                        if (questionCount >= TOTAL_QUESTIONS) {
+                            timeTaken = TIME_LIMIT - timeLeft;
+                            questionCount++;
+                            clearInterval(timerInterval);
+                            endGame(true);
+                        } else {
+                            questionCount++;
+                            wrongOptions = [];
+                            setQuestion();
+                        }
+                    } else {
+                        wrongOptions.push(opt);
+                        setButtonWrong(btn);
+                    }
+                };
+                grid.appendChild(btn);
+            });
+        }
+
+        function setButtonWrong(btn) {
+            btn.className = 'py-4 px-3 sm:py-5 text-lg sm:text-xl font-bold rounded-2xl shadow-sm leading-tight break-all bg-red-50 border-red-200 text-red-300 cursor-not-allowed transform scale-95 border-b-0 translate-y-[6px] disabled';
+        }
+
+        function endGame(isClear) {
+            const iconBox = document.getElementById('result-icon');
+            const title = document.getElementById('result-title');
+            const meta = document.getElementById('result-meta');
+            const score = document.getElementById('result-score');
+            const grade = document.getElementById('feedback-grade');
+            const text = document.getElementById('feedback-text');
+
+            const svgTrophy = `<svg class="w-16 h-16 text-yellow-500 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5a2 2 0 10-2 2h2zm0 0h4m-4 0H8m12 3a2 2 0 100-4h-1v4h1zm-14-4a2 2 0 100 4h1V7H6z"></path></svg>`;
+            const svgPass = `<svg class="w-16 h-16 text-green-500 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+            const svgClock = `<svg class="w-16 h-16 text-indigo-500 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+            const svgBook = `<svg class="w-16 h-16 text-gray-400 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>`;
+
+            if (isClear) {
+                title.innerText = "🎉 25問クリア！ 🎉";
+                title.className = "text-3xl font-bold mb-2 text-yellow-500 animate-bounce";
+                meta.innerText = "クリアタイム";
+                score.innerText = formatTime(timeTaken);
+
+                if (timeTaken < 90) {
+                    iconBox.innerHTML = svgTrophy;
+                    grade.innerText = "暗記マスター！";
+                    text.innerText = "即答レベル！入試本番でも貴重な時間を節約できるぞ！";
+                    grade.className = "text-xl font-bold text-yellow-500 mb-1";
+                } else if (timeTaken < 150) {
+                    iconBox.innerHTML = svgPass;
+                    grade.innerText = "素晴らしい！";
+                    text.innerText = "知識がしっかり定着している！さらにスピードを磨こう！";
+                    grade.className = "text-xl font-bold text-green-500 mb-1";
+                } else {
+                    iconBox.innerHTML = svgPass;
+                    grade.innerText = "合格ライン！";
+                    text.innerText = "よく解ききった！迷わず答えられるように反復練習だ！";
+                    grade.className = "text-xl font-bold text-teal-600 mb-1";
+                }
+            } else {
+                title.innerText = "⏰ タイムアップ！ ⏰";
+                title.className = "text-3xl font-bold mb-2 text-indigo-600";
+                meta.innerText = "正解した問題数";
+                score.innerText = `${questionCount - 1} / 25`;
+
+                if (questionCount >= 20) {
+                    iconBox.innerHTML = svgClock;
+                    grade.innerText = "惜しい！";
+                    text.innerText = "あと少し！問題文を素早く読む特訓をしよう！";
+                    grade.className = "text-xl font-bold text-indigo-500 mb-1";
+                } else {
+                    iconBox.innerHTML = svgBook;
+                    grade.innerText = "基礎を固めよう！";
+                    text.innerText = "教科書やワークを見直して、もう一度チャレンジ！";
+                    grade.className = "text-xl font-bold text-gray-500 mb-1";
+                }
+            }
+
+            showScreen('screen-result');
+        }
+
+        function backToTitle() {
+            selectedSubject = null;
+            document.getElementById('btn-social').classList.remove('selected', 'border-blue-500', 'bg-blue-50');
+            document.getElementById('btn-science').classList.remove('selected', 'border-blue-500', 'bg-blue-50');
+            
+            const startBtn = document.getElementById('btn-start');
+            startBtn.disabled = true;
+            startBtn.className = "w-full bg-gray-300 text-white font-bold py-4 px-8 rounded-2xl transition-all flex items-center justify-center text-xl gap-2 cursor-not-allowed";
+            startBtn.innerText = "科目を選択してください";
+            
+            showScreen('screen-start');
+        }
+    </script>
+</body>
+</html>
